@@ -1,3 +1,5 @@
+chrome/themes/
+
 # General generated files
 .DS_Store
 *.bak
