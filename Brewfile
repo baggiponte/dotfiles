@@ -16,8 +16,6 @@ brew "gettext"
 brew "readline"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Container runtimes on MacOS (and Linux) with minimal setup
@@ -60,6 +58,8 @@ brew "gh"
 brew "git"
 # Git extension for versioning large files
 brew "git-lfs"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Git LFS plugin that uploads and downloads using the Xet protocol
 brew "git-xet"
 # Open-source GitLab command-line tool
