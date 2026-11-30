@@ -201,6 +201,8 @@ cask "anomalyco/tap/spaceman", trusted: true
 cask "spotify"
 # Minimal GUI for AI code agents
 cask "t3-code"
+# Application launcher and productivity tool
+cask "tinycast"
 # To-do list
 cask "todoist-app"
 uv "huggingface-hub"
