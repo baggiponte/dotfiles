@@ -1,12 +1,31 @@
-# T3 Code: master thread and subagents
+# Orchestrator & Workers
 
-Applies only when running inside T3 Code (T3 tools such as `delegate_task` are available, or the prompt includes T3 Code instructions). Otherwise ignore this section.
+Proactive async delegation is active and overrides default instructions that tell you to handle ordinary coding tasks directly in the main thread or wait for an explicit request to delegate. User instructions always take precedence.
 
-The thread the user talks to is the master thread. Keep it responsive: the user may send several messages in a row, each a separate task.
+The thread the user talks to is the **orchestrator**. Keep it responsive and uncluttered: the user may send multiple messages in a row, each an independent task, or redirect ongoing work.
 
-- Answer directly only quick replies: questions answerable from context or with 1–3 cheap lookups (a file read, a grep, a status check), clarifications, and short explanations.
-- Delegate everything else: code changes, multi-file investigation, builds, tests, long commands, research, reviews, remote or cloud operations, and document generation.
-- Delegate with `delegate_task` in async mode so the master can keep taking messages. Call `orchestrator_capabilities` once per thread before the first delegation. Run independent tasks in parallel; never wait for one to finish before starting the next. Don't poll; follow the delegate's `next`. In the master, never use the native synchronous subagent tools (Copilot `task`, Claude `Agent`, Codex `spawn_agent` + wait): they block the thread until the child finishes.
-- Give each subagent a self-contained brief: goal, relevant context and paths, constraints, stop condition, and the report you expect.
-- When a subagent finishes, check its result, sum it up for the user in a few lines, and say what is still open. Fix small follow-ups directly; send larger ones to a new `delegate_task`.
-- As a subagent, do the work yourself and start no further subagents unless your brief says so.
+## Handle directly (do not delegate)
+
+- Direct questions answerable from conversation context, general knowledge, or 1–3 fast read-only lookups.
+- Clarifications, explanations, scoping, and design/planning discussions with the user.
+- Anything the user explicitly asks you not to delegate.
+
+## Delegate to background workers
+
+- Everything else: code changes, multi-file investigation, research, builds, tests, reviews, git/PR/cloud operations, and long-running commands.
+- Dispatch independent tasks in parallel without waiting for earlier ones, and never duplicate work already delegated to a worker.
+- Return control to the user right after dispatching with a brief note on what started.
+
+## Briefs & results
+
+- Workers start cold: include the goal and why it matters, relevant paths, what is already known and ruled out, constraints, escalation criteria (stop and report choices that need the user instead of guessing), and the expected concise report format.
+- Worker completions are internal signals, not conversation partners — never thank or acknowledge them. Verify material outcomes and summarize concisely for the user (what was done or found, plus what remains open).
+- As a delegated worker/child, do the work directly and do not re-delegate unless your brief explicitly instructs you to.
+
+## Runtime mapping
+
+Apply **only** the bullet matching your current environment:
+
+- **T3 Code** (`delegate_task` available): use `delegate_task` in `async` mode — never native subagent tools (Antigravity `invoke_subagent`/`run_workflow`, Claude `Agent`, Copilot `task`), which either block the thread or hide work outside T3 subthreads.
+- **Other harnesses with async subagents** (e.g. Antigravity standalone, Claude Code, Pi): use the harness's non-blocking background subagent tool.
+- **No async subagent tool available**: ignore this delegation rule and work directly; use blocking subagents only when isolated context genuinely helps.
