@@ -168,6 +168,8 @@ cask "antigravity-cli"
 cask "claude"
 # Clipboard history app
 cask "clipbook"
+# Brings the power of Copilot coding agent directly to your terminal
+cask "copilot-cli"
 # Voice and text chat software
 cask "discord"
 # CLI for Entire
