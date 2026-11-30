@@ -166,8 +166,6 @@ cask "alt-tab"
 cask "antigravity-cli"
 # Anthropic's official Claude AI desktop app
 cask "claude"
-# Terminal-based AI coding assistant
-cask "claude-code"
 # Clipboard history app
 cask "clipbook"
 # Voice and text chat software
@@ -175,8 +173,6 @@ cask "discord"
 # CLI for Entire
 cask "entireio/tap/entire", trusted: true
 cask "font-hack-nerd-font"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
 # Web browser
 cask "google-chrome"
 # AI-powered notepad for meetings
