@@ -6,6 +6,7 @@ pnpm = "latest"
 "npm:cf" = { version = "latest" }
 "npm:skills" = "latest"
 "npm:playwright" = "latest"
+claude-code = "latest"
 
 [settings]
 experimental = true
