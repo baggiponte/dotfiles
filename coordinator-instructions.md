@@ -27,5 +27,5 @@ The thread the user talks to is the **orchestrator**. Keep it responsive and unc
 Apply **only** the bullet matching your current environment:
 
 - **T3 Code** (`delegate_task` available): use `delegate_task` in `async` mode — never native subagent tools (Antigravity `invoke_subagent`/`run_workflow`, Claude `Agent`, Copilot `task`), which either block the thread or hide work outside T3 subthreads.
-- **Other harnesses with async subagents** (e.g. Antigravity standalone, Claude Code, Pi): use the harness's non-blocking background subagent tool.
+- **Other harnesses with async subagents** (e.g. Antigravity standalone, Claude Code, OpenCode, Pi): use the harness's non-blocking background subagent tool.
 - **No async subagent tool available**: ignore this delegation rule and work directly; use blocking subagents only when isolated context genuinely helps.
