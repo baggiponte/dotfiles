@@ -9,6 +9,7 @@
     "provider": "random"
   },
   "skills": ["~/work/skills"],
+  "instructions": ["~/.config/coordinator-instructions.md"],
   "mcp": {
     "servers": {
       "rex-community": {
