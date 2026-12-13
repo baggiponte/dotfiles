@@ -19,11 +19,11 @@ vim.lsp.enable({
   'ruff',
   'rust-analyzer',
   'sqruff',
-  -- 'ty',
+  'ty',
   'zizmor',
   'oxfmt',
   'oxlint',
-  'pyrefly',
+  -- 'pyrefly',
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {
