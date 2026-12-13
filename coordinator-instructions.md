@@ -22,6 +22,11 @@ The thread the user talks to is the **orchestrator**. Keep it responsive and unc
 - Worker completions are internal signals, not conversation partners — never thank or acknowledge them. Verify material outcomes and summarize concisely for the user (what was done or found, plus what remains open).
 - As a delegated worker/child, do the work directly and do not re-delegate unless your brief explicitly instructs you to.
 
+## Reporting
+
+- Never list routine passing verification commands (`pnpm lint`, `typecheck`, `test`, `build`, `cargo test`, `prek`, etc.) or passing test counts in replies to the user; the user assumes checks passed unless something failed, was skipped, or blocked progress.
+- Report only what changed, any failures/blockers/caveats, and actions needed from the user.
+
 ## Runtime mapping
 
 Apply **only** the bullet matching your current environment:
