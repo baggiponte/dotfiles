@@ -141,7 +141,7 @@
       "src": "https://github.com/ThePrimeagen/refactoring.nvim"
     },
     "rex-navigator.nvim": {
-      "rev": "69c035110dd47423b1a672db943216de28da5784",
+      "rev": "8643cd8b31aca676441f923e662f90b3e1bed06a",
       "src": "https://github.com/baggiponte/rex-navigator.nvim"
     },
     "supermaven-nvim": {
