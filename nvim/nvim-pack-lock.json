@@ -175,10 +175,6 @@
     "vim-sayonara": {
       "rev": "75c73f3cf3e96f8c09db5291970243699aadc02c",
       "src": "https://github.com/mhinz/vim-sayonara"
-    },
-    "vim-visual-multi": {
-      "rev": "a6975e7c1ee157615bbc80fc25e4392f71c344d4",
-      "src": "https://github.com/mg979/vim-visual-multi"
     }
   }
 }

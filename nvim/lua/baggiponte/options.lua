@@ -18,7 +18,7 @@ for _, plugin in ipairs({
   'shada_plugin',
   'tarPlugin',
   'tutor_mode_plugin',
-  'zipPlugin',
+  'nvim_zip_plugin', -- 0.13 rewrote the zip plugin; it was 'zipPlugin'
 }) do
   vim.g['loaded_' .. plugin] = 1
 end
@@ -39,6 +39,8 @@ vim.o.signcolumn = 'yes'
 vim.o.cursorline = true
 vim.o.showmatch = true
 vim.o.scrolloff = 8
+-- Keep the cursor centred at the end of the file too, like the `zz` maps.
+vim.o.scrolloffpad = 1
 
 vim.o.expandtab = true
 vim.o.tabstop = 2
@@ -62,3 +64,6 @@ vim.o.undofile = true
 vim.o.undodir = vim.fn.stdpath('cache') .. '/undodir'
 
 vim.o.updatetime = 50
+
+-- No "1 change; before #12" messages in ui2's message window on undo/redo.
+vim.opt.shortmess:append('u')

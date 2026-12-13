@@ -1,6 +1,6 @@
 # Performance
 
-Using the built-in [`vim.pack`](https://neovim.io/doc/user/pack.html#vim.pack) (Nvim 0.12+), which replaced lazy.nvim.
+Using the built-in [`vim.pack`](https://neovim.io/doc/user/pack.html#vim.pack) (Nvim 0.13+ for the `:packupdate`/`:packdel` commands), which replaced lazy.nvim.
 
 ## How loading works
 
@@ -13,12 +13,14 @@ Using the built-in [`vim.pack`](https://neovim.io/doc/user/pack.html#vim.pack) (
 
 ## Managing plugins
 
+Nvim 0.13 ships commands for this, so the config no longer defines its own.
+
 | Command | lazy.nvim equivalent | What it does |
 |:---|:---|:---|
-| `:PackUpdate [plugin...]` | `:Lazy update` | Fetch updates and open a review buffer (its winbar says it): `:w` applies, `:q` cancels. `!` applies without review. Then `:restart`, which a toast reminds you of. |
-| `:PackStatus [plugin...]` | `:Lazy` | Show installed plugins and already-fetched changes, without downloading. |
-| `:PackRestore [plugin...]` | `:Lazy restore` | Check out the revisions in `nvim-pack-lock.json`, e.g. after pulling the dotfiles on another machine. |
-| `:PackClean` | `:Lazy clean` | Delete installed plugins that are no longer in `pack/init.lua`. |
+| `:packupdate [plugin...]` | `:Lazy update` | Fetch updates and open a review buffer (its winbar says it): `:w` applies, `:q` cancels. `!` applies without review. Then `:restart`, which a toast reminds you of. |
+| `:packupdate ++offline [plugin...]` | `:Lazy` | Show installed plugins and already-fetched changes, without downloading. |
+| `:packupdate ++lockfile [plugin...]` | `:Lazy restore` | Check out the revisions in `nvim-pack-lock.json`, e.g. after pulling the dotfiles on another machine. |
+| `:packdel ++all` | `:Lazy clean` | Delete installed plugins that are no longer in `pack/init.lua` (`:packdel {name}` for one). |
 
 To add a plugin, add it to the `vim.pack.add()` list in `lua/baggiponte/pack/init.lua` (with `data = OPT` if it should load on demand), put its config in a new file under `lua/baggiponte/plugins/` (every file there is loaded), and restart. Commit `nvim-pack-lock.json` after installs and updates.
 
@@ -50,7 +52,7 @@ Loaded eagerly (lazy by design, or cheap):
 Deferred by hand (`opt`):
 
 - Expensive `setup()` or `plugin/` (1.5 to 6 ms each): `blink.cmp`, `lsp_signature.nvim`, `nvim-dap-view`, `supermaven-nvim`, `nvim-highlight-colors`, `telescope.nvim`, `namu.nvim`, `symbol-usage.nvim`, `oil.nvim`, `lazydev.nvim`, `diffview.nvim`, `nvim-web-devicons`.
-- Around 1 ms and only needed later: `nvim-autopairs`, `vim-visual-multi`, `markview.nvim`, `refactoring.nvim`.
+- Around 1 ms and only needed later: `nvim-autopairs`, `markview.nvim`, `refactoring.nvim`.
 - Lazy by design but kept on `cmd` to save ~0.6 ms: `vim-dadbod`, `vim-dadbod-ui`, `vim-dadbod-completion`.
 - Cheap, but `neo-tree.nvim` would hijack directory buffers at startup, so it loads on `:Neotree` or its key.
 - Only used through their own keys or commands: `neogit`, `neotest`, `nvim-dap` (no longer on every Python buffer), `nvim-surround` and their libraries (`plenary.nvim`, `nvim-nio`).

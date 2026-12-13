@@ -71,7 +71,6 @@ vim.pack.add({
   gh('mfussenegger/nvim-lint'),
   gh('echasnovski/mini.splitjoin'),
   { src = gh('ThePrimeagen/refactoring.nvim'), data = OPT },
-  { src = gh('mg979/vim-visual-multi'), data = OPT },
   { src = gh('Wansmer/symbol-usage.nvim'), data = OPT },
 
   -- navigation
