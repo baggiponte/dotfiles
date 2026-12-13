@@ -42,7 +42,10 @@ autoload -Uz compinit
 	compinit $flags -d "$dump"
 	(( $#flags )) || { touch "$dump"; print -r -- "$sig" >| "$dump.fpath" }
 	# Compile the dump in the background (&! = disown) for faster loading.
-	[[ $dump.zwc -nt $dump ]] || zcompile "$dump" &!
+	# zcompile refuses to overwrite a .zwc another shell is writing, so
+	# compile to a per-shell name and rename it into place.
+	[[ $dump.zwc -nt $dump ]] || { zcompile "$dump.$$.zwc" "$dump" 2>/dev/null &&
+		command mv -f "$dump.$$.zwc" "$dump.zwc" || command rm -f "$dump.$$.zwc" } &!
 }
 
 # `uvx ruff …`: _uvx only completes files after the command name, so hand

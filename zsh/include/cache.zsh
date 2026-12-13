@@ -22,9 +22,13 @@ _zgen () {
 	key="${bin:A} ${mtime[1]}"
 	[[ -r $out.key ]] && old=$(<"$out.key")
 	if [[ ! -s $out || $old != "$key" ]]; then
-		"$@" >| "$out.tmp" 2>/dev/null && [[ -s $out.tmp ]] || { command rm -f "$out.tmp"; return 1 }
-		command mv -f "$out.tmp" "$out"
-		print -r -- "$key" >| "$out.key"
+		# Per-shell temp names: restored terminals start many shells at once,
+		# and a shared temp file lets one shell's mv steal another's. Keep them
+		# in ZGEN_DIR, outside fpath, so a concurrent compinit never scans them.
+		local tmp="$ZGEN_DIR/.${out:t}.$$"
+		"$@" >| "$tmp" 2>/dev/null && [[ -s $tmp ]] || { command rm -f "$tmp"; return 1 }
+		command mv -f "$tmp" "$out"
+		print -r -- "$key" >| "$tmp.key" && command mv -f "$tmp.key" "$out.key"
 	fi
 }
 
