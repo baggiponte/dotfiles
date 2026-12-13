@@ -16,6 +16,8 @@ export PI_CODING_AGENT_DIR="$XDG_CONFIG_HOME/pi/agent"
 export DISABLE_TELEMETRY=1
 export DO_NOT_TRACK=1
 export T3CODE_OTEL_SDK_DISABLED=true
+# MLflow also reads DO_NOT_TRACK; its own flag keeps it off if that ever changes.
+export MLFLOW_DISABLE_TELEMETRY=true
 
 # +------+
 # | PATH |
