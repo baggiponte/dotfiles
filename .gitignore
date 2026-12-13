@@ -7,6 +7,8 @@ chrome/themes/
 
 # Local credentials and overrides
 .gitconfig.local
+# npm writes auth tokens here (NPM_CONFIG_USERCONFIG)
+/.npmrc
 
 # Cloudflare and Wrangler CLI profiles contain credentials and local state.
 # Wrangler keeps its dir under $XDG_CONFIG_HOME as ".wrangler", not "wrangler".
@@ -18,6 +20,7 @@ chrome/themes/
 
 glab-cli/config.lock
 glab-cli/config.yml
+glab-cli/minder-prompt.json
 glab-cli/recover/
 
 todoist-cli/config.json
@@ -41,6 +44,8 @@ colima/*
 /notion/config.json
 /notion/workspaces.json
 /uv/uv-receipt.json
+# MLflow writes its telemetry installation id here
+/mlflow/
 
 # Machine-local trust and command approvals
 /homebrew/trust.json
