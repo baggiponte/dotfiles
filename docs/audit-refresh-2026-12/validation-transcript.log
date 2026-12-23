@@ -1,0 +1,131 @@
+########################################################################
+# PASS 1 (fresh sandbox)
+########################################################################
+
+========================================================================
+[1/5] Preflight Environment & Versions (Read-Only) [PASS 1]
+========================================================================
+  [INFO] Timestamp (UTC): 2026-12-23T22:49:25Z
+  [INFO] macOS:           macOS 26.3.2 (25D2150) / arm64
+  [INFO] Repo:            /Users/baggiponte/.config
+  [INFO] Sandbox:         /Users/baggiponte/.gemini/antigravity-cli/brain/45242fa7-e8b7-46e2-931c-cfc1aaf30e66/scratch/dry-run-proof/sandbox
+  [OK]   Xcode CLT installed: /Library/Developer/CommandLineTools
+  [OK]   Homebrew: Homebrew 7.0.22-76-g445fba2 (prefix: /opt/homebrew)
+  [OK]   mise: 2026.12.15 macos-arm64 (2026-12-21) (/Users/baggiponte/.local/bin/mise)
+  [OK]   uv: uv 0.14.0 (Homebrew 2026-12-17 aarch64-apple-darwin)
+  [INFO] Git branch: ## main...origin/main [ahead 2, behind 2]
+  [WARN] Git branch has remote divergence: ## main...origin/main [ahead 2, behind 2]
+  [WARN] Working tree dirty: 4 tracked modification(s), 6 untracked path(s)
+
+========================================================================
+[2/5] Policy Guardrails Check (Read-Only) [PASS 1]
+========================================================================
+  [OK]   antigravity-cli policy matches (latest, minimum_release_age="1d", auto_update=true)
+  [OK]   uv Python isolation: no python tool declared in mise [tools]
+  [OK]   uv/uv.toml enforces python-preference = "only-managed"
+  [OK]   zsh/.zlogin guards exclusive agy-shim prepend
+  [WARN] zsh/.zlogin is currently UNTRACKED in git (will be lost on fresh clone unless committed)
+  [WARN] Untracked secret-risk path(s) inside git repo (NOT read): .npmrc, gcloud/
+
+========================================================================
+[3/5] Isolated Dotfiles Link Simulation in $SANDBOX_HOME [PASS 1]
+========================================================================
+  [INFO] Sandbox actions: created=19, updated=0, unchanged=0 (scripts simulated=12)
+  [INFO] Converged $SANDBOX_HOME with 19 change(s)
+  [WARN] Live ~/.local/bin drift — missing script symlink(s): tmux-halt
+  [OK]   Live agy-shim present: ~/.local/share/mise/agy-shim/agy -> /Users/baggiponte/.local/share/mise/shims/agy
+
+========================================================================
+[4/5] Package & Drift Dry-Run (Read-Only) [PASS 1]
+========================================================================
+  [OK]   brew bundle check: satisfied (The Brewfile's dependencies are satisfied.)
+  [INFO] Brewfile HEAD -> working tree: brew 77->86, cask 24->36, tap 8->8, uv 4->4
+  [INFO] Homebrew formulae: installed=180, leaves=71, Brewfile=86
+  [WARN] Brewfile non-leaf bloat: 15 installed Brewfile formula(e) are dependencies of other formulae (not in `brew leaves`)
+  [OK]   All installed brew leaves are declared in Brewfile
+  [WARN] mise missing tool(s): claude-code@2.1.356
+  [WARN] mise unconfigured/orphan tool(s) (7): github:agavra/tuicr@0.28.0, go@1.24.13, hugo-extended@0.168.0, lua-language-server@3.19.2, oxfmt@0.74.0, oxlint@1.89.0, stylua@2.6.0
+  [INFO] mise versions pending auto-prune: 5
+
+========================================================================
+[5/5] macOS Defaults Dry-Run (mise bootstrap --only macos-defaults --dry-run) [PASS 1]
+========================================================================
+  mise bootstrap: system defaults
+  mise defaults: 80 value(s) already set
+  defaults write com.apple.screencapture target -string clipboard
+  mise bootstrap: post-defaults hooks
+  sh -o errexit -c 'killall Dock 2>/dev/null || true'
+  sh -o errexit -c 'killall Finder 2>/dev/null || true'
+  sh -o errexit -c 'killall WindowManager 2>/dev/null || true'
+  sh -o errexit -c 'killall SystemUIServer 2>/dev/null || true'
+  [WARN] macOS defaults dry-run shows 1 pending `defaults write` change(s)
+
+========================================================================
+DRY-RUN SUMMARY [PASS 1]: warnings=9, failures=0, sandbox_changes=19 (created=19, updated=0, unchanged=0)
+========================================================================
+
+########################################################################
+# PASS 2 (re-run against same sandbox — idempotency proof)
+########################################################################
+
+========================================================================
+[1/5] Preflight Environment & Versions (Read-Only) [PASS 2]
+========================================================================
+  [INFO] Timestamp (UTC): 2026-12-23T22:49:28Z
+  [INFO] macOS:           macOS 26.3.2 (25D2150) / arm64
+  [INFO] Repo:            /Users/baggiponte/.config
+  [INFO] Sandbox:         /Users/baggiponte/.gemini/antigravity-cli/brain/45242fa7-e8b7-46e2-931c-cfc1aaf30e66/scratch/dry-run-proof/sandbox
+  [OK]   Xcode CLT installed: /Library/Developer/CommandLineTools
+  [OK]   Homebrew: Homebrew 7.0.22-76-g445fba2 (prefix: /opt/homebrew)
+  [OK]   mise: 2026.12.15 macos-arm64 (2026-12-21) (/Users/baggiponte/.local/bin/mise)
+  [OK]   uv: uv 0.14.0 (Homebrew 2026-12-17 aarch64-apple-darwin)
+  [INFO] Git branch: ## main...origin/main [ahead 2, behind 2]
+  [WARN] Git branch has remote divergence: ## main...origin/main [ahead 2, behind 2]
+  [WARN] Working tree dirty: 4 tracked modification(s), 6 untracked path(s)
+
+========================================================================
+[2/5] Policy Guardrails Check (Read-Only) [PASS 2]
+========================================================================
+  [OK]   antigravity-cli policy matches (latest, minimum_release_age="1d", auto_update=true)
+  [OK]   uv Python isolation: no python tool declared in mise [tools]
+  [OK]   uv/uv.toml enforces python-preference = "only-managed"
+  [OK]   zsh/.zlogin guards exclusive agy-shim prepend
+  [WARN] zsh/.zlogin is currently UNTRACKED in git (will be lost on fresh clone unless committed)
+  [WARN] Untracked secret-risk path(s) inside git repo (NOT read): .npmrc, gcloud/
+
+========================================================================
+[3/5] Isolated Dotfiles Link Simulation in $SANDBOX_HOME [PASS 2]
+========================================================================
+  [INFO] Sandbox actions: created=0, updated=0, unchanged=19 (scripts simulated=12)
+  [OK]   Idempotency confirmed: 0 changes in $SANDBOX_HOME (19 unchanged)
+  [WARN] Live ~/.local/bin drift — missing script symlink(s): tmux-halt
+  [OK]   Live agy-shim present: ~/.local/share/mise/agy-shim/agy -> /Users/baggiponte/.local/share/mise/shims/agy
+
+========================================================================
+[4/5] Package & Drift Dry-Run (Read-Only) [PASS 2]
+========================================================================
+  [OK]   brew bundle check: satisfied (The Brewfile's dependencies are satisfied.)
+  [INFO] Brewfile HEAD -> working tree: brew 77->86, cask 24->36, tap 8->8, uv 4->4
+  [INFO] Homebrew formulae: installed=180, leaves=71, Brewfile=86
+  [WARN] Brewfile non-leaf bloat: 15 installed Brewfile formula(e) are dependencies of other formulae (not in `brew leaves`)
+  [OK]   All installed brew leaves are declared in Brewfile
+  [WARN] mise missing tool(s): claude-code@2.1.356
+  [WARN] mise unconfigured/orphan tool(s) (7): github:agavra/tuicr@0.28.0, go@1.24.13, hugo-extended@0.168.0, lua-language-server@3.19.2, oxfmt@0.74.0, oxlint@1.89.0, stylua@2.6.0
+  [INFO] mise versions pending auto-prune: 5
+
+========================================================================
+[5/5] macOS Defaults Dry-Run (mise bootstrap --only macos-defaults --dry-run) [PASS 2]
+========================================================================
+  mise bootstrap: system defaults
+  mise defaults: 80 value(s) already set
+  defaults write com.apple.screencapture target -string clipboard
+  mise bootstrap: post-defaults hooks
+  sh -o errexit -c 'killall Dock 2>/dev/null || true'
+  sh -o errexit -c 'killall Finder 2>/dev/null || true'
+  sh -o errexit -c 'killall WindowManager 2>/dev/null || true'
+  sh -o errexit -c 'killall SystemUIServer 2>/dev/null || true'
+  [WARN] macOS defaults dry-run shows 1 pending `defaults write` change(s)
+
+========================================================================
+DRY-RUN SUMMARY [PASS 2]: warnings=9, failures=0, sandbox_changes=0 (created=0, updated=0, unchanged=19)
+========================================================================
