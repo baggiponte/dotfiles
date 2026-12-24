@@ -16,6 +16,8 @@ chrome/themes/
 /.wrangler/
 /wrangler/
 
+/gcloud/
+
 /gh/hosts.yml
 
 glab-cli/config.lock
