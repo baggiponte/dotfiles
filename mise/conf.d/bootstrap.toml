@@ -1,0 +1,13 @@
+# System files and user shell, applied with `mise bootstrap --only files,user`.
+# Preview first:
+#   mise --cd "$HOME" bootstrap plan --unprivileged
+#   mise --cd "$HOME" bootstrap --only files,user --dry-run
+
+[bootstrap.files."/etc/zshenv"]
+content = "export ZDOTDIR=\"$HOME/.config/zsh\"\n"
+mode = "0644"
+owner = "root"
+group = "wheel"
+
+[bootstrap.user]
+login_shell = "/bin/zsh"
