@@ -2,11 +2,59 @@
 
 set -euo pipefail
 
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+
+dry_run=false
+sandbox_dir=""
+
+usage() {
+	print "Usage: install.sh [--dry-run [--sandbox <dir>]] [-h|--help]"
+	print ""
+	print "Options:"
+	print "  --dry-run          Run preflight checks and sandbox link simulation without"
+	print "                     modifying live files, packages, or macOS settings."
+	print "  --sandbox <dir>    Directory for --dry-run simulation (implies --dry-run)."
+	print "                     Kept after exit so a second pass can verify idempotency."
+	print "  -h, --help         Show this help message."
+}
+
+while (( $# > 0 )); do
+	case "$1" in
+		--dry-run)
+			dry_run=true
+			shift
+			;;
+		--sandbox)
+			if (( $# < 2 )); then
+				print -u2 "Error: --sandbox requires a directory argument."
+				usage >&2
+				exit 2
+			fi
+			dry_run=true
+			sandbox_dir="$2"
+			shift 2
+			;;
+		-h|--help)
+			usage
+			exit 0
+			;;
+		*)
+			print -u2 "Unknown argument: $1"
+			usage >&2
+			exit 2
+			;;
+	esac
+done
+
+if [[ "$dry_run" == true ]]; then
+	dry_run_args=(--repo "$script_dir")
+	[[ -n "$sandbox_dir" ]] && dry_run_args+=(--sandbox "$sandbox_dir")
+	exec zsh "$script_dir/install/dry-run.zsh" "${dry_run_args[@]}"
+fi
+
 print "📍 requesting admin privileges..."
 sudo -v
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
-
-script_dir="$(cd "$(dirname "$0")" && pwd)"
 
 # +----------------+
 # | clone dotfiles |
