@@ -153,21 +153,6 @@ StandardShowDesktopMode = 0
 target = "clipboard"
 disable-shadow = true
 
-# +---------------+
-# | Google Chrome |
-# +---------------+
-# Switch profiles with ctrl+1..4, like yab's ctrl+N for its Nth space (same
-# order as yab's sidebar: agile, personal, poste, pymi). Keys are the titles of
-# the items in Chrome's Profiles menu, i.e. the profile names (^ = ctrl). When
-# Chrome sees a Google account in a profile it titles the item "Given (Name)",
-# as it does "Luca (Pymi)", so each profile is listed under both titles.
-# cmd+shift+up/down select the tab above/below, as in yab's vertical sidebar
-# ($ = shift; the arrows are the literal glyphs AppKit expects).
-# Chrome reads these at launch, so restart it after a change.
-
-[bootstrap.macos.defaults."com.google.Chrome"]
-NSUserKeyEquivalents = { Agile = "^1", "Luca (Agile)" = "^1", Luca = "^2", Poste = "^3", "Luca (Poste)" = "^3", Pymi = "^4", "Luca (Pymi)" = "^4", "Select Previous Tab" = "@$↑", "Select Next Tab" = "@$↓" }
-
 # +-------------------------+
 # | Restart affected apps   |
 # +-------------------------+
