@@ -14,20 +14,15 @@ fi
 
 brew bundle --file="$HOME/.config/Brewfile" || print "⚠️ some brew packages failed"
 
-if command -v docker-compose &> /dev/null; then
-	mkdir -p "$HOME/.docker/cli-plugins"
-	ln -sfn "$(brew --prefix)/opt/docker-compose/bin/docker-compose" "$HOME/.docker/cli-plugins/docker-compose"
-
+# Homebrew installs docker-compose and docker-buildx under lib/docker/cli-plugins.
+# Point Docker at that directory instead of maintaining per-plugin symlinks.
+if [[ -d "$(brew --prefix)/lib/docker/cli-plugins" ]] && [[ ! -f "$HOME/.docker/config.json" ]]; then
+	mkdir -p "$HOME/.docker"
 	cat > "$HOME/.docker/config.json" <<EOF
 {
   "cliPluginsExtraDirs": [
-    "/opt/homebrew/lib/docker/cli-plugins"
+    "$(brew --prefix)/lib/docker/cli-plugins"
   ]
 }
 EOF
-fi
-
-if command -v docker-buildx &> /dev/null; then
-	mkdir -p "$HOME/.docker/cli-plugins"
-	ln -sfn "$(brew --prefix)/opt/docker-buildx/bin/docker-buildx" "$HOME/.docker/cli-plugins/docker-buildx"
 fi
