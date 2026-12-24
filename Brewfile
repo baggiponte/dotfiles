@@ -1,4 +1,3 @@
-tap "ampcode/tap"
 tap "anomalyco/tap"
 tap "azure/kubelogin", trusted: { formulae: ["kubelogin"] }
 tap "bjoernschotte/tap"
@@ -6,10 +5,15 @@ tap "ctrlspice/otel-desktop-viewer"
 tap "databricks/tap"
 tap "entireio/tap"
 tap "openai/tools"
+tap "openclaw/tap"
 # Asciicast to GIF converter
 brew "agg"
 # Record and share terminal sessions
 brew "asciinema"
+# Automatic configure script builder
+brew "autoconf"
+# Tool for generating GNU Standards-compliant Makefiles
+brew "automake"
 # GNU internationalization (i18n) and localization (l10n) library
 brew "gettext"
 # Library for command-line editing
@@ -92,6 +96,10 @@ brew "kubernetes-cli"
 brew "lazygit"
 # LLVM's OpenMP runtime library
 brew "libomp"
+# Generic library support script
+brew "libtool"
+# GNOME XML library
+brew "libxml2"
 # Utility for directing compilation
 brew "make"
 # Run a Kubernetes cluster locally
@@ -110,14 +118,22 @@ brew "sqlite"
 brew "node"
 # Open client for Cisco AnyConnect VPN
 brew "openconnect"
+# Development kit for the Java programming language
+brew "openjdk@17"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
 # Password manager
 brew "pass"
 # AI agent toolkit
 brew "pi-coding-agent"
 # Animated pipes terminal screensaver
 brew "pipes-sh"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
 # Paste PNG into files
 brew "pngpaste"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
 # Perl-powered file rename script with many helpful built-ins
 brew "rename"
 # Search tool like grep and The Silver Searcher
@@ -160,21 +176,32 @@ brew "anomalyco/tap/opencode-v2", trusted: true
 brew "bjoernschotte/tap/atlcli", trusted: true
 # Command-line interface for the Databricks platform
 brew "databricks/tap/databricks", trusted: true
+# Google CLI for Gmail, Calendar, Drive, Docs, Sheets, and more
+brew "openclaw/tap/gogcli", trusted: true
 # Enable Windows-like alt-tab
 cask "alt-tab"
-# Terminal interface for Antigravity agents
-cask "antigravity-cli"
-# Anthropic's official Claude AI desktop app
-cask "claude"
+# Coding agent and development environment
+cask "amp-app"
+# Chromium-based web browser with a vertical tab sidebar
+cask "ardia"
+# IDE for running and orchestrating coding agents
+cask "bb"
+# OpenAI's official ChatGPT desktop app
+cask "chatgpt"
 # Clipboard history app
 cask "clipbook"
+# OpenAI's coding agent that runs in your terminal
+cask "codex"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
 # Voice and text chat software
 cask "discord"
 # CLI for Entire
 cask "entireio/tap/entire", trusted: true
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# Set of tools to manage resources and applications hosted on Google Cloud
+cask "gcloud-cli"
 # Web browser
 cask "google-chrome"
 # AI-powered notepad for meetings
@@ -183,17 +210,29 @@ cask "granola"
 cask "anomalyco/tap/hex", trusted: true
 # Keyboard customiser
 cask "karabiner-elements"
-# Presentation software
-cask "microsoft-powerpoint"
+# Open-source keystroke visualiser
+cask "keycastr"
+# Screenshot and screen recording tool
+cask "macshot"
 # Meet, chat, call, and collaborate in just one place
 cask "microsoft-teams"
+# Word processor
+cask "microsoft-word"
 # Tool to control external monitor brightness & volume
 cask "monitorcontrol"
+# App to write, plan, collaborate, and get organised
+cask "notion"
+# Command-line interface for Notion
+cask "notion-cli"
 # Knowledge base that works on top of a local folder of plain text Markdown files
 cask "obsidian"
+# Cloud storage client
+cask "onedrive"
 # The official CLI for the OpenAI API.
 cask "openai/tools/openai", trusted: true
-# otel-desktop-viewer is a CLI tool for receiving OpenTelemetry traces, metrics, and logs on your local machine.
+# AI coding agent desktop client
+cask "opencode-desktop"
+# Friendly OpenTelemetry desktop app for traces, metrics, logs, and evals
 cask "ctrlspice/otel-desktop-viewer/otel-desktop-viewer", trusted: true
 # Team communication and collaboration software
 cask "slack"
@@ -203,6 +242,8 @@ cask "anomalyco/tap/spaceman", trusted: true
 cask "spotify"
 # Minimal GUI for AI code agents
 cask "t3-code"
+# Terminal-based web browser
+cask "terminal-browser"
 # Application launcher and productivity tool
 cask "tinycast"
 # To-do list
