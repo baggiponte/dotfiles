@@ -34,10 +34,34 @@ brew-cleanup () {
     fi
 
     local bundlefile="${HOMEBREW_BUNDLE_FILE:-"$HOME/.config/Brewfile"}"
-    print -x 2 "\t* Dump formulae and casks to $(basename "${bundlefile}")..."
+    print -x 2 "\t* Dump leaf formulae and casks to $(basename "${bundlefile}")..."
     [ -s "${bundlefile}" ] && mv "${bundlefile}" "${bundlefile}.bak"
-    # Go is project-scoped via mise, never global
-    brew bundle dump --no-go --file="${bundlefile}"
+    # Go is project-scoped via mise, never global. Keep only leaf formulae so
+    # transitive dependencies do not accumulate in Brewfile.
+    local tmpfile
+    tmpfile="$(mktemp)"
+    brew bundle dump --no-go --force --file="${tmpfile}"
+    awk '
+        NR == FNR { leaves[$0] = 1; next }
+        /^#/ { pending = (pending == "" ? $0 : pending "\n" $0); next }
+        /^brew "[^"]+"/ {
+            pkg = $0
+            sub(/^brew "/, "", pkg)
+            sub(/".*$/, "", pkg)
+            if (pkg in leaves) {
+                if (pending != "") print pending
+                print $0
+            }
+            pending = ""
+            next
+        }
+        {
+            if (pending != "") { print pending; pending = "" }
+            print $0
+        }
+        END { if (pending != "") print pending }
+    ' <(brew leaves) "${tmpfile}" > "${bundlefile}"
+    rm -f "${tmpfile}"
 }
 
 brew-cleanup

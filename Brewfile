@@ -10,24 +10,14 @@ tap "openclaw/tap"
 brew "agg"
 # Record and share terminal sessions
 brew "asciinema"
-# Automatic configure script builder
-brew "autoconf"
 # Tool for generating GNU Standards-compliant Makefiles
 brew "automake"
-# GNU internationalization (i18n) and localization (l10n) library
-brew "gettext"
-# Library for command-line editing
-brew "readline"
-# Bourne-Again SHell, a UNIX command interpreter
-brew "bash"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
-# General-purpose data compression with high compression ratio
-brew "xz"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # Good-lookin' diffs with diff-highlight and more
@@ -48,8 +38,6 @@ brew "eza"
 brew "fastfetch"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
-# Play, record, convert, and stream select audio and video codecs
-brew "ffmpeg"
 # Collection of GNU find, xargs, and locate
 brew "findutils"
 # Command-line fuzzy finder written in Go
@@ -60,18 +48,12 @@ brew "gawk"
 brew "gh"
 # Distributed revision control system
 brew "git"
-# Git extension for versioning large files
-brew "git-lfs"
-# Cryptography and SSL/TLS Toolkit
-brew "openssl@3"
 # Git LFS plugin that uploads and downloads using the Xet protocol
 brew "git-xet"
 # Open-source GitLab command-line tool
 brew "glab"
 # GNU implementation of the famous stream editor
 brew "gnu-sed"
-# GNU Privacy Guard (OpenPGP)
-brew "gnupg"
 # Popular GNU data compression program
 brew "gzip"
 # Kubernetes package manager
@@ -90,8 +72,6 @@ brew "k9s"
 brew "kompose"
 # Tool that can switch between kubectl contexts easily and create aliases
 brew "kubectx"
-# Kubernetes command-line interface
-brew "kubernetes-cli"
 # Simple terminal UI for git commands
 brew "lazygit"
 # LLVM's OpenMP runtime library
@@ -106,16 +86,10 @@ brew "make"
 brew "minikube"
 # Deep clean and optimize your Mac
 brew "mole"
-# Incremental parsing library
-brew "tree-sitter"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Cross-platform realtime network diagnostics TUI
 brew "netwatch"
-# Command-line interface for SQLite
-brew "sqlite"
-# Open-source, cross-platform JavaScript runtime environment
-brew "node"
 # Open client for Cisco AnyConnect VPN
 brew "openconnect"
 # Development kit for the Java programming language
@@ -132,12 +106,8 @@ brew "pipes-sh"
 brew "pkgconf"
 # Paste PNG into files
 brew "pngpaste"
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.14"
 # Perl-powered file rename script with many helpful built-ins
 brew "rename"
-# Search tool like grep and The Silver Searcher
-brew "ripgrep"
 # Prettier way to inspect network connections
 brew "snitch"
 # Graphical command-line client for SSH
