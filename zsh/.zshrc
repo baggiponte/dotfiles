@@ -28,7 +28,6 @@ sources=(
 	"functions"  # frequently used functions
 	"aliases"    # utility aliases
 	"bindkeys"   # bind functions to keymaps
-	"tmux"       # auto-start tmux after shell setup
 )
 for s in $sources; do
 	# shellcheck source-path=./include

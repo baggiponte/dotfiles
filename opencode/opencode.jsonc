@@ -22,6 +22,10 @@
         "url": "https://mcp.cloudflare.com/mcp",
         "enabled": true,
         "oauth": {}
+      },
+      "logfire": {
+        "type": "remote",
+        "url": "https://logfire-eu.pydantic.dev/mcp"
       }
     }
   }
