@@ -267,9 +267,12 @@ Questo dry-run isolato **NON può verificare** senza una VM macOS pulita o un'es
 - **Footgun `mise` auto-update nei dry-run:** con `settings.self_update.auto = true` e `tool_update.global_auto = true`, un `mise bootstrap --dry-run` senza `MISE_SELF_UPDATE_AUTO=0 MISE_TOOL_UPDATE_GLOBAL_AUTO=0` può comunque auto-aggiornare `mise`/tool.
 - **Footgun `[dotfiles]` `symlink-each`:** senza `exclude`, linka file Markdown e sottocartelle in `~/.local/bin`.
 
-### Decisioni da Confermare Prima di Qualsiasi Implementazione
-1. **Strategia pacchetti (`Brewfile` vs `[bootstrap.packages]`):** confermi di tenere **tutto Homebrew (casks + font + tap + formule core leaf-only) in `Brewfile`** lasciando a `mise` solo runtime/CLI dev + `macos-defaults` + eventualmente `/etc/zshenv` e `[dotfiles]`, oppure vuoi comunque spostare le sole core formulae in `[bootstrap.packages]`?
-2. **Duplicato `cask "antigravity-cli"` & `claude-code` (`missing`):** confermi la rimozione del cask Homebrew `antigravity-cli` (mantenendo intatta la policy `mise` + `.zlogin`) e vuoi reinstallare `claude-code` via `mise`?
-3. **Config di app disinstallate / duplicate:** quali confermi di rimuovere o consolidare in Fase 2 (`ghostty/config` + `tmux.zsh`, `zed/`, `opencode.json` con MCP `logfire`, `stylua/.stylua.toml`, `Brewfile.bak`/backup vecchi)? Confermi di **tenere** `marimo/marimo.toml`?
-4. **Cura del `Brewfile` e versione Python in `install/python.zsh`:** vuoi passare a un `Brewfile` leaf-only (eliminando le 15 dipendenze non-leaf come `node` e `python@3.14`) e allineare `install/python.zsh` a `3.11`–`3.15`?
-5. **Lockfile & `mise bootstrap` Fase 4:** vuoi introdurre `mise.lock` globale + `MISE_GITHUB_TOKEN` per clean install e migrare `/etc/zshenv` + `[bootstrap.user]` + `[dotfiles]` (con `exclude`), archiviando il vecchio branch `origin/feat/mise-bootstrap-audit`?
+### Decisioni Confermate (Review Utente — 2026-12-24)
+1. **Strategia pacchetti (`Brewfile` vs `mise`):** **Confermato `Brewfile` curato/leaf-only** per tutto Homebrew (casks, font, tap, formule core senza le 15 dipendenze non-leaf); `mise` resta su runtime/CLI dev e `macos-defaults`.
+2. **Bonifica Fase 2 (confermata):**
+   - **Da eseguire:** rimozione duplicato Homebrew `cask "antigravity-cli"`, rimozione `ghostty/config` + `zsh/include/tmux.zsh`, rimozione `zed/` (inclusi backup locali), unificazione `stylua/.stylua.toml` in `nvim/.stylua.toml` e consolidamento `opencode.json` (`logfire`) in `opencode/opencode.jsonc`, rimozione del **solo** backup `/Applications/Moka.app.bak-20261209`.
+   - **Esplicitamente esclusi (non toccare):** nessuna reinstallazione di `claude-code` via `mise`; preservati `Brewfile.bak`, `karabiner/*.bak*`, `~/.pi/agent.backup-20261005-222026` e `marimo/marimo.toml`.
+3. **Perimetro Fase 4 (`mise bootstrap`):** **Confermata migrazione selettiva** (`/etc/zshenv` + `[bootstrap.user]` + `install.sh --dry-run` + `mise.lock` globale; `install/config.zsh` resta per symlink + T3 Code + eventuale `agy-shim` se mantenuto; archiviazione vecchio branch `origin/feat/mise-bootstrap-audit`).
+4. **Da confermare prima dell'esecuzione live:**
+   - Chiarimento su `agy-shim` in `.zlogin` (se mantenerlo come difesa in profondità nel bootstrap oppure semplificarlo dopo la rimozione di `cask "antigravity-cli"` — fino a conferma resta preservato al 100%).
+   - Via libera esplicito per avviare l'implementazione live fase per fase (Fase 0 → Fase 4).
