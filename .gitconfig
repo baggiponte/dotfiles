@@ -11,9 +11,6 @@
 [push]
   autoSetupRemote = true
 
-[core]
-  excludesFile = ~/.config/.gitignore.global
-
 [diff]
   colorMoved = default
   submodule = log
