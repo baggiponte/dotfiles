@@ -52,6 +52,9 @@ if [[ "$dry_run" == true ]]; then
 	exec zsh "$script_dir/install/dry-run.zsh" "${dry_run_args[@]}"
 fi
 
+source "$script_dir/install/mise-compat.zsh"
+mise_ensure_bootstrap_compat || exit 1
+
 print "📍 requesting admin privileges..."
 sudo -v
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &

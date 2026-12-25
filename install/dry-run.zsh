@@ -80,10 +80,8 @@ if [[ "$SANDBOX_REAL" == "$HOME_REAL" || "$SANDBOX_REAL" == "$REPO_REAL" || "$SA
   exit 1
 fi
 
-MISE_BIN="${MISE_BIN:-$HOME/.local/bin/mise}"
-if [[ ! -x "$MISE_BIN" ]]; then
-  MISE_BIN="$(command -v mise || true)"
-fi
+source "$REPO_REAL/install/mise-compat.zsh"
+MISE_BIN="$(mise_resolve_bin || true)"
 
 PASS_TAG="${PASS_LABEL:+ [$PASS_LABEL]}"
 WARN_COUNT=0
@@ -123,9 +121,22 @@ else
   fail "Homebrew not found on PATH"
 fi
 
+MISE_BOOTSTRAP_COMPAT=false
+MISE_VER=""
+MISE_MISSING_CAPS=""
+MISE_INSTALL_METHOD=""
+MISE_UPGRADE_CMD=""
 if [[ -n "$MISE_BIN" && -x "$MISE_BIN" ]]; then
-  MISE_VER="$("$MISE_BIN" --version 2>/dev/null | tail -n1)"
-  ok "mise: $MISE_VER ($MISE_BIN)"
+  MISE_VER="$(mise_version_string "$MISE_BIN")"
+  MISE_INSTALL_METHOD="$(mise_install_method "$MISE_BIN")"
+  MISE_UPGRADE_CMD="$(mise_upgrade_hint "$MISE_BIN")"
+  ok "mise: $MISE_VER ($MISE_BIN, $MISE_INSTALL_METHOD)"
+  if MISE_MISSING_CAPS="$(mise_bootstrap_missing_caps "$MISE_BIN")"; then
+    MISE_BOOTSTRAP_COMPAT=true
+    ok "mise bootstrap capabilities verified (bootstrap --only, bootstrap plan --unprivileged)"
+  else
+    fail "mise $MISE_VER ($MISE_BIN, $MISE_INSTALL_METHOD) lacks required bootstrap capabilities: $MISE_MISSING_CAPS — upgrade with: $MISE_UPGRADE_CMD"
+  fi
 else
   fail "mise not found"
 fi
@@ -417,33 +428,42 @@ fi
 section "5/5" "mise Bootstrap Dry-Run (files, user, macos-defaults)"
 
 if [[ -n "$MISE_BIN" && -x "$MISE_BIN" ]]; then
-  if PLAN_OUT="$("$MISE_BIN" --cd "$HOME" bootstrap plan --unprivileged --detailed-exitcode 2>&1)"; then
-    ok "mise bootstrap plan --unprivileged: converged (0 file/resource changes)"
+  if [[ "$MISE_BOOTSTRAP_COMPAT" != true ]]; then
+    info "Skipped mise bootstrap dry-run: mise $MISE_VER ($MISE_BIN, $MISE_INSTALL_METHOD) lacks: $MISE_MISSING_CAPS"
+    info "Upgrade first with: $MISE_UPGRADE_CMD"
   else
-    warn "mise bootstrap plan --unprivileged reported changes or unknown state:"
-    print -r -- "$PLAN_OUT" | sed 's/^/         /'
-  fi
+    if PLAN_OUT="$("$MISE_BIN" --cd "$HOME" bootstrap plan --unprivileged --detailed-exitcode 2>&1)"; then
+      ok "mise bootstrap plan --unprivileged: converged (0 file/resource changes)"
+    else
+      warn "mise bootstrap plan --unprivileged reported changes or unknown state:"
+      print -r -- "$PLAN_OUT" | sed 's/^/         /'
+    fi
 
-  BOOTSTRAP_DRY_OUT="$("$MISE_BIN" --cd "$HOME" bootstrap --only files,user,macos-defaults --dry-run 2>&1)"
-  print -r -- "$BOOTSTRAP_DRY_OUT" | sed 's/^/  /'
+    if BOOTSTRAP_DRY_OUT="$("$MISE_BIN" --cd "$HOME" bootstrap --only files,user,macos-defaults --dry-run 2>&1)"; then
+      print -r -- "$BOOTSTRAP_DRY_OUT" | sed 's/^/  /'
 
-  if print -r -- "$BOOTSTRAP_DRY_OUT" | grep -qF "mise system files: already converged"; then
-    ok "system files converged (/etc/zshenv)"
-  else
-    warn "system files dry-run reported pending change(s)"
-  fi
+      if print -r -- "$BOOTSTRAP_DRY_OUT" | grep -qF "mise system files: already converged"; then
+        ok "system files converged (/etc/zshenv)"
+      else
+        warn "system files dry-run reported pending change(s)"
+      fi
 
-  if print -r -- "$BOOTSTRAP_DRY_OUT" | grep -qF "mise login_shell: already set to /bin/zsh"; then
-    ok "login shell converged (/bin/zsh)"
-  else
-    warn "login shell dry-run reported pending change(s)"
-  fi
+      if print -r -- "$BOOTSTRAP_DRY_OUT" | grep -qF "mise login_shell: already set to /bin/zsh"; then
+        ok "login shell converged (/bin/zsh)"
+      else
+        warn "login shell dry-run reported pending change(s)"
+      fi
 
-  DIFF_LINES="$(print -r -- "$BOOTSTRAP_DRY_OUT" | grep -cE '^defaults write ' || true)"
-  if (( DIFF_LINES == 0 )); then
-    ok "macOS defaults converged (0 diffs)"
-  else
-    warn "macOS defaults dry-run shows $DIFF_LINES pending \`defaults write\` change(s)"
+      DIFF_LINES="$(print -r -- "$BOOTSTRAP_DRY_OUT" | grep -cE '^defaults write ' || true)"
+      if (( DIFF_LINES == 0 )); then
+        ok "macOS defaults converged (0 diffs)"
+      else
+        warn "macOS defaults dry-run shows $DIFF_LINES pending \`defaults write\` change(s)"
+      fi
+    else
+      fail "mise bootstrap --only files,user,macos-defaults --dry-run failed:"
+      print -r -- "$BOOTSTRAP_DRY_OUT" | sed 's/^/         /'
+    fi
   fi
 else
   fail "Cannot run mise bootstrap dry-run: mise not found"
