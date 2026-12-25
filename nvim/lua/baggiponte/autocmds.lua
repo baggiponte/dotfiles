@@ -1,9 +1,10 @@
 local group = vim.api.nvim_create_augroup('baggiponte', { clear = true })
 
-vim.api.nvim_create_autocmd('TextYankPost', {
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
   group = group,
+  desc = 'Highlight yanked and pasted text',
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 

@@ -57,8 +57,9 @@ local function setup_textobject_keymaps()
     ii = '@conditional.inner',
     af = '@function.outer',
     ['if'] = '@function.inner',
-    al = '@loop.outer',
-    il = '@loop.inner',
+    -- Not al/il: since 0.13 they select the whole buffer / the line (:h al).
+    aL = '@loop.outer',
+    iL = '@loop.inner',
   }) do
     vim.keymap.set({ 'x', 'o' }, lhs, select_textobject(query))
   end

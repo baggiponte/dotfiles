@@ -6,8 +6,9 @@ require('baggiponte.defer').on_keys({
     mode = { 'n', 'v' },
     desc = 'Sayonara: quit current buffer',
   },
+  -- Not `Q`: since 0.13 it places multicursors (:h Q).
   {
-    'Q',
+    '<leader>Q',
     '<cmd>Sayonara!<CR>',
     mode = { 'n', 'v' },
     desc = 'Sayonara: force quit current buffer',
