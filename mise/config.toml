@@ -6,7 +6,6 @@ pnpm = "latest"
 "npm:cf" = { version = "latest" }
 "npm:skills" = "latest"
 "npm:playwright" = "latest"
-claude-code = "latest"
 hunk = "latest"
 antigravity-cli = { version = "latest", minimum_release_age = "1d", auto_update = true }
 

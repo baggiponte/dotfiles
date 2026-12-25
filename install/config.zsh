@@ -23,20 +23,6 @@ done
 
 coordinator_instructions="$HOME/.config/coordinator-instructions.md"
 
-# Claude Code: native @-include inside ~/.claude/CLAUDE.md
-mkdir -p "$HOME/.claude"
-claude_md="$HOME/.claude/CLAUDE.md"
-if [[ ! -f "$claude_md" ]]; then
-    print -r -- "@~/.config/coordinator-instructions.md" > "$claude_md"
-elif ! grep -Fqx "@~/.config/coordinator-instructions.md" "$claude_md"; then
-    tmp="$(mktemp)"
-    {
-        print -r -- "@~/.config/coordinator-instructions.md"
-        grep -Fvx "@~/.config/t3-code-instructions.md" "$claude_md" || true
-    } > "$tmp"
-    mv "$tmp" "$claude_md"
-fi
-
 # GitHub Copilot CLI: drop-in under ~/.copilot/instructions/ (keeps copilot-instructions.md free)
 mkdir -p "$HOME/.copilot/instructions"
 ln -sfn "$coordinator_instructions" "$HOME/.copilot/instructions/coordinator.instructions.md"

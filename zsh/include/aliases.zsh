@@ -3,7 +3,6 @@
 # +------------+
 
 alias o="opencode --auto"
-(( $+commands[claude] )) && alias claude="CLAUDE_CODE_COORDINATOR_MODE=1 claude"
 
 # +---------+
 # | Aliases |

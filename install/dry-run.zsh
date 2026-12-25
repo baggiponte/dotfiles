@@ -333,7 +333,6 @@ done
 # 3c. coordinator-instructions.md harness targets in $SANDBOX_HOME
 COORD_SRC="$REPO_REAL/coordinator-instructions.md"
 if [[ -f "$COORD_SRC" ]]; then
-  ensure_file_content "$SANDBOX_HOME/.claude/CLAUDE.md" "@~/.config/coordinator-instructions.md"
   ensure_symlink "$COORD_SRC" "$SANDBOX_HOME/.copilot/instructions/coordinator.instructions.md"
   ensure_file_content "$SANDBOX_HOME/.gemini/config/plugins/coordinator/plugin.json" '{"name": "coordinator"}'
   ensure_symlink "$COORD_SRC" "$SANDBOX_HOME/.gemini/config/plugins/coordinator/rules/AGENTS.md"
